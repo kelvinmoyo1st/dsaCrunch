@@ -1,4 +1,4 @@
-class validPalindrome{}
+class validPalindrome{
         public boolean isPalindrome(String s) {
                 String res = s.replaceAll("[^a-zA-Z0-9]", "").toLowerCase();//remove all non alphanumeric characters
                         int l = 0;//left pointer
@@ -11,4 +11,3 @@ class validPalindrome{}
                                                                                             return true;
                                                                                                 }
                                                                                                 }
-}
