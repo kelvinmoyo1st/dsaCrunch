@@ -1,0 +1,26 @@
+class SubArraySumSolution {
+    public int subarraySum(int[] nums, int k) {
+        // maps prefix sum -> number of times it has occurred so far
+        HashMap<Integer, Integer> prefixMap = new HashMap<>();
+        int count = 0;
+        int sum = 0;
+        prefixMap.put(0, 1); // empty prefix, needed for subarrays starting at index 0
+
+        for (int n : nums) {
+            sum += n; // running total up to current index
+
+            // if (sum - k) was seen before, that earlier prefix + some subarray = sum,
+            // meaning that in-between subarray sums to exactly k
+            count += prefixMap.getOrDefault(sum - k, 0);
+
+            // record current prefix sum, incrementing its count if already present
+            prefixMap.merge(sum, 1, Integer::sum);
+        }
+
+        return count;
+    }
+}
+
+        }
+    }
+}
